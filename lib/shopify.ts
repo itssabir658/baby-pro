@@ -90,7 +90,6 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
     description
     descriptionHtml
     availableForSale
-    totalInventory
     featuredImage {
       ...ImageFragment
     }
@@ -123,7 +122,6 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
           id
           title
           availableForSale
-          quantityAvailable
           price {
             ...MoneyFragment
           }
@@ -287,7 +285,11 @@ function normalizeProduct(product: any): ShopifyProduct {
     description: product.description,
     descriptionHtml: product.descriptionHtml,
     availableForSale: product.availableForSale,
-    totalInventory: product.totalInventory ?? null,
+    // Not requested in PRODUCT_FRAGMENT — the Headless app's Storefront API
+    // permissions don't include unauthenticated_read_product_inventory, and
+    // nothing in the UI reads this field. Grant that scope in Shopify Admin
+    // and add the field back to the query if inventory data is needed later.
+    totalInventory: null,
     featuredImage: product.featuredImage ?? null,
     images: edgesToNodes(product.images),
     priceRange: product.priceRange,
