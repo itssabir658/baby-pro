@@ -1,70 +1,48 @@
-import { Facebook, Instagram, Music2, Youtube } from "lucide-react";
+import { Instagram, Facebook } from "lucide-react";
 import { Container } from "./ui/Container";
 
-const footerLinks = {
-  Shop: ["All Products", "Bundles", "Gift Cards", "Reviews"],
-  Support: ["Shipping", "Returns & Exchanges", "Warranty", "Contact Us"],
-  Company: ["Our Story", "Privacy Policy", "Terms of Service", "Accessibility"],
-};
-
+const links = ["Shipping", "Returns", "Privacy", "Terms", "Contact"];
 const socials = [
   { icon: Instagram, label: "Instagram" },
   { icon: Facebook, label: "Facebook" },
-  { icon: Music2, label: "TikTok" },
-  { icon: Youtube, label: "YouTube" },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-ink pt-16 text-white/70">
-      <Container>
-        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div>
-            <p className="font-display text-xl font-bold text-white">
-              nest<span className="text-primary">warm</span>
-            </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed">
-              Thoughtfully engineered feeding essentials for parents who
-              refuse to compromise on safety, or sleep.
-            </p>
-            <div className="mt-5 flex gap-3">
-              {socials.map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-primary hover:text-primary"
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
-          </div>
+    <footer className="border-t border-ink/8 bg-ink py-10 text-white/60">
+      <Container className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+        <p className="font-display text-base font-bold text-white">
+          nestwarm
+        </p>
 
-          {Object.entries(footerLinks).map(([heading, links]) => (
-            <div key={heading}>
-              <p className="text-sm font-semibold text-white">{heading}</p>
-              <ul className="mt-4 space-y-3">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm transition-colors hover:text-white"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <nav
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+          aria-label="Footer"
+        >
+          {links.map((link) => (
+            <a key={link} href="#" className="transition-colors hover:text-white">
+              {link}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          {socials.map(({ icon: Icon, label }) => (
+            <a
+              key={label}
+              href="#"
+              aria-label={label}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/40 hover:text-white"
+            >
+              <Icon size={14} />
+            </a>
           ))}
         </div>
-
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} Nestwarm. All rights reserved.</p>
-          <p>Made with care for tired, wonderful parents everywhere.</p>
-        </div>
       </Container>
+
+      <p className="mt-8 text-center text-xs text-white/30">
+        © {new Date().getFullYear()} Nestwarm. All rights reserved.
+      </p>
     </footer>
   );
 }

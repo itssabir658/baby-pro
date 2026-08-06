@@ -1,20 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, ShoppingBag, Truck, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatMoney } from "@/lib/utils";
-import { PlaceholderArt } from "./ui/PlaceholderArt";
+import { ProductPhoto } from "./ui/ProductPhoto";
 import { Button } from "./ui/Button";
-
-const FREE_SHIPPING_THRESHOLD = 50;
 
 export function CartDrawer() {
   const { cart, isOpen, closeCart, updateQuantity, isLoading } = useCart();
-
-  const subtotal = parseFloat(cart?.cost.subtotalAmount.amount ?? "0");
-  const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
   return (
     <AnimatePresence>
@@ -36,7 +30,7 @@ export function CartDrawer() {
             role="dialog"
             aria-label="Shopping cart"
             aria-modal="true"
-            className="fixed right-0 top-0 z-[70] flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+            className="fixed right-0 top-0 z-[70] flex h-full w-full max-w-md flex-col bg-background shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
               <h2 className="font-display text-lg font-semibold">
@@ -51,31 +45,6 @@ export function CartDrawer() {
               </button>
             </div>
 
-            {/* Free shipping progress */}
-            <div className="border-b border-ink/10 bg-cream px-6 py-4">
-              <div className="mb-2 flex items-center gap-2 text-xs font-medium text-ink-soft">
-                <Truck size={14} className="text-trust" />
-                {remaining > 0 ? (
-                  <span>
-                    Add <strong>{formatMoney(remaining)}</strong> more for
-                    free shipping
-                  </span>
-                ) : (
-                  <span className="text-trust-dark">
-                    You&apos;ve unlocked free shipping! 🎉
-                  </span>
-                )}
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                  className="h-full rounded-full bg-gradient-to-r from-primary-400 to-trust"
-                />
-              </div>
-            </div>
-
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {!cart || cart.lines.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
@@ -88,7 +57,7 @@ export function CartDrawer() {
                     Your bag is empty
                   </p>
                   <p className="mt-1 max-w-[220px] text-sm text-ink-muted">
-                    Warm milk is one tap away. Let&apos;s fix that.
+                    Let&apos;s fix that.
                   </p>
                   <Button onClick={closeCart} className="mt-6" size="sm">
                     Continue Shopping
@@ -98,8 +67,18 @@ export function CartDrawer() {
                 <ul className="space-y-5">
                   {cart.lines.map((line) => (
                     <li key={line.id} className="flex gap-4">
-                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl">
-                        <PlaceholderArt tone="cream" />
+                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-cream">
+                        {line.merchandise.product.featuredImage && (
+                          <ProductPhoto
+                            src={line.merchandise.product.featuredImage.url}
+                            alt={
+                              line.merchandise.product.featuredImage.altText ??
+                              line.merchandise.product.title
+                            }
+                            className="h-full w-full"
+                            sizes="80px"
+                          />
+                        )}
                       </div>
                       <div className="flex flex-1 flex-col">
                         <p className="text-sm font-semibold text-ink line-clamp-1">
@@ -116,7 +95,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 updateQuantity(line.id, line.quantity - 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center text-ink-soft hover:text-primary disabled:opacity-40"
+                              className="flex h-7 w-7 items-center justify-center text-ink-soft hover:text-ink disabled:opacity-40"
                             >
                               <Minus size={13} />
                             </button>
@@ -129,7 +108,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 updateQuantity(line.id, line.quantity + 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center text-ink-soft hover:text-primary disabled:opacity-40"
+                              className="flex h-7 w-7 items-center justify-center text-ink-soft hover:text-ink disabled:opacity-40"
                             >
                               <Plus size={13} />
                             </button>
@@ -161,7 +140,7 @@ export function CartDrawer() {
                 </div>
                 <a
                   href={cart.checkoutUrl}
-                  className="flex h-14 w-full items-center justify-center rounded-full bg-primary text-base font-semibold text-white shadow-glow transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="flex h-14 w-full items-center justify-center rounded-full bg-ink text-base font-semibold text-white transition-opacity hover:opacity-85 active:scale-[0.98]"
                 >
                   Checkout Securely
                 </a>

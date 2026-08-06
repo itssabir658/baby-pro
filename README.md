@@ -46,29 +46,29 @@ Storefront Cart API for add/update/remove + a real `checkoutUrl`.
 ```
 app/                 App Router pages, layout, SEO (sitemap, robots, metadata, JSON-LD)
 components/           All page sections & UI (see list below)
-components/ui/        Reusable primitives (Button, SectionHeading, PlaceholderArt, ...)
+components/ui/        Reusable primitives (Button, SectionHeading, ProductPhoto, ...)
 context/CartContext.tsx  Cart state — real Shopify cart or local mock cart
 lib/shopify.ts        Storefront API client, queries & mutations
 lib/product.ts         Live-or-mock product resolver
-data/                 Copy content (features, FAQ, reviews, comparison, etc.)
+data/                 Copy content (hero, benefits, showcase, FAQ, reviews)
 ```
 
 ### Section components
 
-`Hero`, `PainPoints`, `Solution`, `HowItWorks`, `Features`, `Benefits`,
-`Comparison`, `Gallery`, `ProductDemo`, `Testimonials`, `TrustSection`,
-`FAQ`, `CTA`, `Footer` — plus `Header`, `StickyCart`, `CartDrawer`,
-`ProductCard`, `Countdown`, `TrustBadges`, `ExitIntentPopup`,
-`RecentlyPurchasedPopup`.
+A deliberately short page: `Hero`, `ProductShowcase`, `Benefits`,
+`Testimonials`, `FAQ`, `CTA`, `Footer` — plus `Header`, `StickyCart`,
+`CartDrawer`, `ProductCard`. Design direction is restrained/editorial
+(near-monochrome, real product photography, hairline dividers, minimal
+motion) rather than the louder gradient/badge-heavy DTC template — no
+countdown timers, exit-intent popups, or fake "recently purchased" toasts.
 
 ## Imagery
 
-Product photography is stubbed with an art-directed `ProductIllustration`
-(abstract SVG render of the device) and `PlaceholderArt` (gradient
-lifestyle tiles) so the layout ships pixel-accurate without stock photos.
-Swap these for real photography / Shopify CDN images — the aspect ratios
-and rounding live on the parent containers, so it's a drop-in `<Image>`
-replacement wherever `PlaceholderArt` or `ProductIllustration` is used.
+`components/ui/ProductPhoto.tsx` wraps `next/image` around real Shopify
+product photography (`product.featuredImage` / `product.images`, pulled
+live from the Storefront API). `next.config.mjs` allowlists
+`cdn.shopify.com` as a remote image source. If a product has no images
+yet, sections fall back to a plain text label rather than a broken image.
 
 ## Performance & SEO
 

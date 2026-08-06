@@ -33,10 +33,8 @@ export function SectionHeading({
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
           className={cn(
-            "mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em]",
-            light
-              ? "border-white/20 bg-white/10 text-white/90"
-              : "border-primary-200 bg-primary-50 text-primary-600"
+            "mb-4 text-xs font-semibold uppercase tracking-[0.14em]",
+            light ? "text-white/60" : "text-ink-muted"
           )}
         >
           {eyebrow}

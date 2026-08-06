@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "Product", href: "#showcase" },
   { label: "Reviews", href: "#reviews" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -26,55 +25,53 @@ export function Header() {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-        scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-soft"
-          : "bg-transparent"
+        "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
+        scrolled ? "border-b border-ink/8 bg-background/90 backdrop-blur-md" : ""
       )}
     >
-      <div className="container flex h-[72px] items-center justify-between">
+      <div className="container flex h-[68px] items-center justify-between">
         <a
           href="#top"
-          className="font-display text-xl font-bold tracking-tight text-ink"
+          className="font-display text-lg font-bold tracking-tight text-ink"
         >
-          nest<span className="text-primary">warm</span>
+          nestwarm
         </a>
 
         <nav
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-9 md:flex"
           aria-label="Primary"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink-soft transition-colors hover:text-primary"
+              className="text-sm text-ink-soft transition-colors hover:text-ink"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button
             onClick={openCart}
             aria-label={`Open cart, ${totalQuantity} items`}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-ink transition-colors hover:border-primary/40 hover:text-primary"
+            className="relative flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-60"
           >
-            <ShoppingBag size={19} strokeWidth={1.8} />
+            <ShoppingBag size={19} strokeWidth={1.6} />
             {totalQuantity > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+              <span className="absolute right-0 top-0 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                 {totalQuantity}
               </span>
             )}
           </button>
           <a
             href="#buy"
-            className="hidden h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.03] sm:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-opacity hover:opacity-85 sm:inline-flex"
           >
             Shop Now
           </a>

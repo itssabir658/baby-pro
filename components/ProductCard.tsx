@@ -1,21 +1,16 @@
 "use client";
 
-import { Check } from "lucide-react";
-import { cn, formatMoney, calcDiscount } from "@/lib/utils";
+import { cn, formatMoney, formatVariantLabel, calcDiscount } from "@/lib/utils";
 import type { ProductVariant } from "@/lib/types";
 
 export function ProductCard({
   variant,
   selected,
   onSelect,
-  badge,
-  popular,
 }: {
   variant: ProductVariant;
   selected: boolean;
   onSelect: () => void;
-  badge?: string;
-  popular?: boolean;
 }) {
   const discount = calcDiscount(
     variant.price.amount,
@@ -28,50 +23,40 @@ export function ProductCard({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "relative flex w-full items-center justify-between gap-4 rounded-2xl border-2 px-4 py-3.5 text-left transition-all duration-200",
-        selected
-          ? "border-primary bg-primary-50 shadow-glow"
-          : "border-ink/10 bg-white hover:border-ink/20"
+        "flex w-full items-center justify-between gap-4 border-b border-ink/10 py-3.5 text-left transition-colors last:border-b-0",
+        selected ? "text-ink" : "text-ink-muted hover:text-ink"
       )}
     >
-      {popular && (
-        <span className="absolute -top-3 left-4 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-          Most Popular
-        </span>
-      )}
       <div className="flex items-center gap-3">
         <span
           className={cn(
-            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-            selected ? "border-primary bg-primary" : "border-ink/20"
+            "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
+            selected ? "border-ink" : "border-ink/25"
           )}
         >
-          {selected && <Check size={12} strokeWidth={3} className="text-white" />}
+          {selected && <span className="h-1.5 w-1.5 rounded-full bg-ink" />}
         </span>
-        <div>
-          <p className="text-sm font-semibold text-ink">{variant.title}</p>
-          {badge && <p className="text-xs text-ink-muted">{badge}</p>}
-        </div>
+        <span className="text-sm font-medium">
+          {formatVariantLabel(variant.title)}
+        </span>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 text-sm">
         {discount > 0 && (
-          <span className="rounded-full bg-trust-light px-2 py-0.5 text-[11px] font-bold text-trust-dark">
-            -{discount}%
+          <span className="text-xs font-semibold text-primary">
+            −{discount}%
           </span>
         )}
-        <div className="text-right">
-          <p className="text-sm font-bold text-ink">
-            {formatMoney(variant.price.amount, variant.price.currencyCode)}
-          </p>
-          {variant.compareAtPrice && (
-            <p className="text-xs text-ink-muted line-through">
-              {formatMoney(
-                variant.compareAtPrice.amount,
-                variant.compareAtPrice.currencyCode
-              )}
-            </p>
-          )}
-        </div>
+        <span className={cn("font-semibold", selected ? "text-ink" : "")}>
+          {formatMoney(variant.price.amount, variant.price.currencyCode)}
+        </span>
+        {variant.compareAtPrice && (
+          <span className="text-ink-muted/70 line-through">
+            {formatMoney(
+              variant.compareAtPrice.amount,
+              variant.compareAtPrice.currencyCode
+            )}
+          </span>
+        )}
       </div>
     </button>
   );

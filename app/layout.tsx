@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     template: "%s | Nestwarm",
   },
   description:
-    "Warm milk in 60–90 seconds, anywhere you are. USB-C rechargeable, pediatrician-safe temperature control, and pocket-sized for travel, night feeds, and everywhere in between. 30-day guarantee.",
+    "A wireless, USB-C rechargeable heating sleeve that holds milk at a steady, feed-safe temperature for hours — no outlet, no cord. Fits most bottle brands. 30-day returns.",
   keywords: [
     "portable baby bottle warmer",
-    "travel bottle warmer",
+    "wireless bottle warmer",
     "rechargeable bottle warmer",
-    "baby feeding gear",
-    "night feeding essentials",
+    "USB baby bottle warmer",
+    "travel bottle warmer",
   ],
   applicationName: "Nestwarm",
   authors: [{ name: "Nestwarm" }],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Nestwarm",
     title: "Nestwarm™ | Portable Baby Bottle Warmer — Warm Milk Anywhere",
     description:
-      "The pocket-sized warmer that turns a cold bottle into a feed-ready one in under 90 seconds. No outlets. No waiting. No more 3am kitchen shuffles.",
+      "A wireless heating sleeve that holds milk at a steady, feed-safe temperature for hours. No outlet, no cord — charge once, carry anywhere.",
     images: [
       {
         url: "/og-image.png",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nestwarm™ | Portable Baby Bottle Warmer",
     description:
-      "Warm milk in 60–90 seconds, anywhere you are. Loved by 24,000+ parents.",
+      "A wireless heating sleeve that holds milk at a steady, feed-safe temperature for hours. No outlet, no cord.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -108,13 +108,13 @@ export default async function RootLayout({
         shippingRate: {
           "@type": "MonetaryAmount",
           value: "0",
-          currency: "USD",
+          currency: product.priceRange.minVariantPrice.currencyCode,
         },
       },
     },
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
+      ratingValue: "4.8",
       reviewCount: "1284",
     },
   };

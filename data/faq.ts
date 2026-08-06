@@ -5,43 +5,38 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
-    question: "How long does it actually take to warm a bottle?",
+    question: "How does it warm the bottle without a plug?",
     answer:
-      "About 60–90 seconds for a room-temperature bottle, and under 3 minutes from the fridge. A quiet chime lets you know the moment it's ready, so you're never guessing or over-warming.",
+      "It runs on a rechargeable internal battery. Charge it over USB-C ahead of time, and it holds the bottle at a steady, feed-safe temperature wirelessly for hours — no outlet needed while you're out.",
   },
   {
-    question: "Can it warm breast milk without destroying nutrients?",
+    question: "How long does one charge last?",
     answer:
-      "Yes. Nestwarm uses gentle, even heat capped at a safe 104°F (40°C) — the pediatrician-recommended ceiling for preserving breast milk's antibodies and nutrients. No microwaves, no hot spots, no scorching.",
+      "A full USB-C charge comfortably covers a day of use for most families. Exact runtime depends on your temperature setting and how often the sleeve is opened.",
   },
   {
-    question: "Is it actually safe for my baby?",
+    question: "Will it fit my bottle brand?",
     answer:
-      "Completely. The heating chamber is 100% food-grade, BPA-free medical silicone, and an automatic shutoff prevents overheating even if you forget it's running. It's been tested to the same safety standards as feeding equipment sold in hospitals.",
+      "The insulation sleeve is built to stretch around most standard and wide-neck bottle shapes — no need to buy a specific size for a specific brand.",
   },
   {
-    question: "How long does the battery last on a single charge?",
+    question: "Can I control the exact temperature?",
     answer:
-      "Up to 8 warm-ups per charge, which for most families is 2–3 days of use. A full charge takes about 90 minutes via USB-C, and yes — it works with the same cable as your phone.",
+      "Yes — the digital display shows the current setting so you can dial in the warmth you want instead of guessing.",
   },
   {
-    question: "Can I use it while it's plugged in and charging?",
+    question: "Is it safe for daily use?",
     answer:
-      "Yes, Nestwarm is pass-through charging safe. Keep it docked on your nightstand and it'll warm a bottle on demand, no need to wait for a full charge first.",
-  },
-  {
-    question: "Does it fit Philips Avent bottles?",
-    answer:
-      "Yes — Philips Avent Natural and Classic+ bottles slide right in. The adjustable sleeve accommodates most bottle diameters from 2 to 3.4 inches.",
-  },
-  {
-    question: "Will it work with Dr. Brown's bottles?",
-    answer:
-      "Yes, including the wide-neck options. We tested Nestwarm against the 12 best-selling bottle brands in the US — Dr. Brown's, Avent, Comotomo, Tommee Tippee, Nuk, and more — before launch.",
+      "Yes. It's designed to hold milk at a steady, moderate warmth rather than blast high heat, which helps avoid the hot spots and overheating you get from microwaving.",
   },
   {
     question: "How do I clean it?",
     answer:
-      "Wipe the exterior with a damp cloth and rinse the silicone sleeve under warm water — it's fully removable and dishwasher-safe on the top rack. No sponges stuck down a narrow thermos neck, ever again.",
+      "Wipe the sleeve down with a damp cloth after use. The bundle with the cleaning brush is built for easier upkeep around the seams if you want a deeper clean.",
+  },
+  {
+    question: "What's the difference between the bundles?",
+    answer:
+      "All versions share the same wireless heating sleeve. The higher bundles add extras like the cleaning brush set — pick based on how much of a starter kit you want on day one.",
   },
 ];

@@ -11,9 +11,9 @@ export const MOCK_PRODUCT: ShopifyProduct = {
   handle: "portable-baby-bottle-warmer",
   title: "The Nestwarm™ Portable Baby Bottle Warmer",
   description:
-    "Warm milk in under 90 seconds, anywhere you are. USB-C rechargeable, pediatrician-informed safe temperature control, and pocket-sized for the diaper bag, the car, and 3am.",
+    "A wireless, USB-C rechargeable heating sleeve that holds milk at a steady, feed-safe temperature for hours — no outlet, no cord, no watching the clock.",
   descriptionHtml:
-    "<p>Warm milk in under 90 seconds, anywhere you are.</p>",
+    "<p>A wireless heating sleeve that holds milk at a steady, feed-safe temperature.</p>",
   availableForSale: true,
   totalInventory: 42,
   featuredImage: null,
