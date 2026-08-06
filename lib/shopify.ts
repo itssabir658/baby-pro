@@ -22,18 +22,20 @@ const endpoint = domain
 export async function shopifyFetch<T>({
   query,
   variables,
-  cache = "force-cache",
   revalidate = 60,
 }: {
   query: string;
   variables?: Record<string, unknown>;
-  cache?: RequestCache;
   revalidate?: number | false;
 }): Promise<T> {
   if (!isShopifyConfigured) {
     throw new Error("Shopify Storefront API is not configured.");
   }
 
+  // Next.js's fetch cache accepts either `cache` or `next.revalidate`, never
+  // both — passing both throws a build-time warning and produces undefined
+  // caching behavior. `revalidate: false` means "don't cache" (mutations),
+  // any number means "cache with ISR".
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -41,8 +43,9 @@ export async function shopifyFetch<T>({
       "X-Shopify-Storefront-Access-Token": token as string,
     },
     body: JSON.stringify({ query, variables }),
-    cache,
-    ...(revalidate !== false ? { next: { revalidate } } : {}),
+    ...(revalidate === false
+      ? { cache: "no-store" as RequestCache }
+      : { next: { revalidate } }),
   });
 
   const json = await res.json();
@@ -318,7 +321,12 @@ export async function getProductByHandle(
       variables: { handle },
       revalidate: 120,
     });
-    if (!data.product) return null;
+    if (!data.product) {
+      console.warn(
+        `[shopify] No product found for handle "${handle}" on ${domain} — check NEXT_PUBLIC_SHOPIFY_PRODUCT_HANDLE and that the product is published to the Headless sales channel. Falling back to mock data.`
+      );
+      return null;
+    }
     return normalizeProduct(data.product);
   } catch (err) {
     console.error("[shopify] getProductByHandle failed", err);
@@ -336,7 +344,6 @@ export async function createCart(
   }>({
     query: CREATE_CART_MUTATION,
     variables: { lines: [{ merchandiseId: variantId, quantity }] },
-    cache: "no-store",
     revalidate: false,
   });
   if (data.cartCreate.userErrors?.length) {
@@ -359,7 +366,6 @@ export async function addCartLines(
       cartId,
       lines: [{ merchandiseId: variantId, quantity }],
     },
-    cache: "no-store",
     revalidate: false,
   });
   if (data.cartLinesAdd.userErrors?.length) {
@@ -379,7 +385,6 @@ export async function updateCartLine(
   }>({
     query: UPDATE_LINES_MUTATION,
     variables: { cartId, lines: [{ id: lineId, quantity }] },
-    cache: "no-store",
     revalidate: false,
   });
   if (data.cartLinesUpdate.userErrors?.length) {
@@ -400,7 +405,6 @@ export async function removeCartLine(
   }>({
     query: REMOVE_LINES_MUTATION,
     variables: { cartId, lineIds: [lineId] },
-    cache: "no-store",
     revalidate: false,
   });
   if (data.cartLinesRemove.userErrors?.length) {
@@ -416,7 +420,6 @@ export async function getCart(cartId: string): Promise<ShopifyCart | null> {
   const data = await shopifyFetch<{ cart: unknown }>({
     query: GET_CART_QUERY,
     variables: { cartId },
-    cache: "no-store",
     revalidate: false,
   });
   return data.cart ? normalizeCart(data.cart) : null;
