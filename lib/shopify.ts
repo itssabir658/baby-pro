@@ -6,7 +6,7 @@ const apiVersion = process.env.SHOPIFY_STOREFRONT_API_VERSION || "2024-07";
 
 export const SHOPIFY_PRODUCT_HANDLE =
   process.env.NEXT_PUBLIC_SHOPIFY_PRODUCT_HANDLE ||
-  "portable-baby-bottle-warmer";
+  "portable-wireless-rechargeable-baby-bottle-warmer-usb-charging-and-heating-bag-portable-constant-temperature-milk-warmer-universal-bottle-insulation-sleeve";
 
 export const isShopifyConfigured = Boolean(domain && token);
 
